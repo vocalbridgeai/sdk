@@ -4,10 +4,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
+    "build": "npm run build --workspace @vocalbridgeai/sdk && npm run build --workspace @vocalbridgeai/react",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "npm run typecheck --workspaces",
+    "typecheck": "npm run typecheck --workspace @vocalbridgeai/sdk && npm run build --workspace @vocalbridgeai/sdk && npm run typecheck --workspace @vocalbridgeai/react",
     "clean": "npm run clean --workspaces"
   },
   "devDependencies": {
