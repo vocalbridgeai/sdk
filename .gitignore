@@ -3,3 +3,7 @@ dist/
 *.tsbuildinfo
 .DS_Store
 *.log
+.build/
+.swiftpm/
+DerivedData/
+Package.resolved

@@ -8,6 +8,7 @@ Official JavaScript/TypeScript SDK for [Vocal Bridge](https://vocalbridgeai.com)
 |---------|-------------|-----|
 | [`@vocalbridgeai/sdk`](packages/sdk) | Core SDK (vanilla JS/TS) | [![npm](https://img.shields.io/npm/v/@vocalbridgeai/sdk)](https://www.npmjs.com/package/@vocalbridgeai/sdk) |
 | [`@vocalbridgeai/react`](packages/react) | React hooks & provider | [![npm](https://img.shields.io/npm/v/@vocalbridgeai/react)](https://www.npmjs.com/package/@vocalbridgeai/react) |
+| [`VocalBridge`](packages/ios) | Native iOS Swift package | SwiftPM |
 
 ## Quick Start
 
@@ -62,6 +63,40 @@ function VoiceChat() {
     </div>
   );
 }
+```
+
+### iOS
+
+Add the package URL in Xcode:
+
+```text
+https://github.com/vocalbridgeai/sdk.git
+```
+
+Until the first Swift package release is tagged, use the `main` branch:
+
+```swift
+.package(url: "https://github.com/vocalbridgeai/sdk.git", branch: "main")
+```
+
+```swift
+import VocalBridge
+
+let vb = VocalBridge(options: .init(
+  auth: .tokenURL(URL(string: "https://example.com/api/voice-token")!)
+))
+
+let subscription = vb.onEvent { event in
+  if case .transcript(let entry) = event {
+    print("[\(entry.role.rawValue)] \(entry.text)")
+  }
+}
+
+try await vb.connect()
+try await vb.sendAction("user_clicked_buy", payload: ["productId": "123"])
+await vb.disconnect()
+
+subscription.cancel()
 ```
 
 ## Authentication
@@ -142,6 +177,7 @@ useAIAgent({
 See individual package READMEs:
 - [`@vocalbridgeai/sdk` API](packages/sdk/README.md)
 - [`@vocalbridgeai/react` API](packages/react/README.md)
+- [`VocalBridge` iOS API](packages/ios/README.md)
 
 ## Examples
 
@@ -154,6 +190,7 @@ See individual package READMEs:
 npm install
 npm run build
 npm test
+swift test
 ```
 
 ## License
